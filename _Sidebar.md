@@ -1,4 +1,4 @@
 # Index
 
-[# 1 - Home](https://github.com/alexislozano/neutrino/wiki)
+1. [Home](https://github.com/alexislozano/neutrino/wiki)
 
