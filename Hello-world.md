@@ -18,6 +18,7 @@ fn main() {
 ```
 
 Run your code. You should get something like that :
+
 ![](images/Hello-world/1.png)
 
 SO what is this code doing ? First We get from neutrino the App et Window structs. Then we create a Window, we set its title and its size. After that we give the Window to the App which then runs.
@@ -45,6 +46,7 @@ fn main() {
 ```
 
 Here is the result :
+
 ![](images/Hello-world/2.png)
 
 # Conclusion
