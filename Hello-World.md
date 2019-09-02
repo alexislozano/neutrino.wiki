@@ -21,11 +21,11 @@ Run your code. You should get something like that :
 
 ![](images/Hello-world/1.png)
 
-SO what is this code doing ? First We get from neutrino the App et Window structs. Then we create a Window, we set its title and its size. After that we give the Window to the App which then runs.
+So what is this code doing ? First we get from neutrino the App and Window structs. Then we create a Window, we set its title and its size. After that we give the Window to the App which then runs.
 
 # Add a label
 
-Okay, now we have a window. But we are not finished yet... Remember, we wanted to display a Hello World ! text in the center of our window. For that we will need a Widget. Widgets are the object we draw in the Window. For now, we will use the Label widget.
+Okay, now we have a window. But we are not finished yet... Remember, we wanted to display a Hello World ! text in our window. For that we will need a Widget. Widgets are the objects we draw in the Window. For now, we will use the Label widget.
 
 With our new Label, `main.rs` should now looks like that :
 ```rust
@@ -48,6 +48,8 @@ fn main() {
 Here is the result :
 
 ![](images/Hello-world/2.png)
+
+The code is not much different from what we wrote in the beginning. We only added one line to tell Rust we were using Label, and two lines to effectively create the Label and set its text. In the end, we set the Label we just created as the child of the Window. A window can only have one child. However you can use the Container and Tabs widgets to add more widgets to the Window and build complex GUI.
 
 # Conclusion
 
