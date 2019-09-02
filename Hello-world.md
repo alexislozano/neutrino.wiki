@@ -18,3 +18,4 @@ fn main() {
 ```
 
 Run your code. You should get something like that :
+![](images/Hello-world/1.png)
