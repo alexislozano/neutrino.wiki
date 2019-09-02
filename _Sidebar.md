@@ -1,5 +1,5 @@
 # [Home](https://github.com/alexislozano/neutrino/wiki)
-  * Preamble
-  * Install
-  * Usage
+1. Preamble
+2. Install
+3. Usage
 
