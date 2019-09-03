@@ -114,11 +114,11 @@ use image_viewer_mod::listeners::MyImageListener;
 fn main() {
     let images = Rc::new(RefCell::new(Images::new()));
 
-    let listener = MyImageListener::new(Rc::clone(&images));
+    let image_listener = MyImageListener::new(Rc::clone(&images));
 
     let mut image = Image::from_path("my_image", "");
     image.set_keep_ratio_aspect();
-    image.set_listener(Box::new(listener));
+    image.set_listener(Box::new(image_listener));
 
     let mut window = Window::new();
     window.set_title("Image viewer");
