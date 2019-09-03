@@ -11,3 +11,8 @@
 3. Add a label
 4. Conclusion
 
+# [Adding data](https://github.com/alexislozano/neutrino/wiki/Adding-data)
+
+1. Preamble
+2. What is MVC ?
+3. A simple counter
