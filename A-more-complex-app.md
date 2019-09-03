@@ -91,12 +91,16 @@ impl ImageListener for MyImageListener {
 
 We can now update our `mod.rs` file :
 ```rust
+// image_viewer_mod/mod.rs
+
 pub mod listeners;
 pub mod models;
 ```
 
 Finally let's update `main.rs` :
 ```rust
+// main.rs
+
 use std::cell::RefCell;
 use std::rc::Rc;
 
