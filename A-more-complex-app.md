@@ -4,7 +4,7 @@ In the previous part, we learned to create a very simple application. It is time
 
 # Display an image
 
-First we want to display an image. For that, we will use this folder of images. Unzip this folder and put it wherever you want on your disk. We will hardcode the paths in our application, you could use [nfd-rs](https://github.com/saurvs/nfd-rs) if you want the user to choose their image folder.
+First we want to display an image. For that, we will use [this folder of images](images/image_viewer/Images.zip). Unzip this folder and put it wherever you want on your disk. We will hardcode the paths in our application, you could use [nfd-rs](https://github.com/saurvs/nfd-rs) if you want the user to choose their image folder.
 
 Let us create the base image viewer application with an Image widget, a model, and an Image Listener. We will split the objects in multiple files :
 ```
