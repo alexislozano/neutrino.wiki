@@ -33,7 +33,7 @@ fn main() {
 
 Here is the result we get :
 
-![MVC](https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/MVC-Process.svg/218px-MVC-Process.svg.png)
+![](images/add_data/1.png)
 
 Now that we have our View, let's create our Model. It will be very simple, we only need a number to store the number of clicks. As this project is very simple, we will write all our code in `main.rs`. For more complex projects, you should split your code in modules. The following shows our new `main.rs` :
 ```rust
@@ -142,9 +142,9 @@ fn main() {
 ```
 After several clicks, the Counter should have increased :
 
-![MVC](https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/MVC-Process.svg/218px-MVC-Process.svg.png)
+![](images/add_data/2.png)
 
-Okay so how did it work ? We created a listener containing the Counter and attached it to the button. Then we implemented the `on_change` function which is triggered for each click on the button, and the `on_update` function which is triggered for each refresh of the View.
+Okay so how did it work ? We created a Listener containing the Counter and attached it to the Button. Then we implemented the `on_change` function which is triggered for each click on the button, and the `on_update` function which is triggered for each refresh of the View.
 
 # Conclusion
 

@@ -19,7 +19,7 @@ fn main() {
 
 Run your code. You should get something like that :
 
-![](images/Hello-world/1.png)
+![](images/hello_world/1.png)
 
 So what is this code doing ? First we get from neutrino the App and Window structs. Then we create a Window, we set its title and its size. After that we give the Window to the App which then runs.
 
@@ -47,7 +47,7 @@ fn main() {
 
 Here is the result :
 
-![](images/Hello-world/2.png)
+![](images/hello_world/2.png)
 
 The code is not much different from what we wrote in the beginning. We only added one line to tell Rust we were using Label, and two lines to effectively create the Label and set its text. In the end, we set the Label we just created as the child of the Window. A Window can only have one child. However you can use the Container and Tabs widgets to add more widgets to the Window and build complex GUI.
 
