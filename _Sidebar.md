@@ -17,3 +17,11 @@
 2. What is MVC ?
 3. A simple counter
 4. Conclusion
+
+
+# [A more complex app](https://github.com/alexislozano/neutrino/wiki/A-more-complex-app)
+
+1. Preamble
+2. Display an image
+3. Add the previous and next buttons
+4. Add the menu bar
