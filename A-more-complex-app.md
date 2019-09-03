@@ -198,7 +198,7 @@ impl ButtonListener for MyNextButtonListener {
     }
 }
 ```
-On the click on the previous Button, the image will change to the previous one. Same thing for the next Button. Let's now create the button :
+On the click on the previous Button, the image will change to the previous one. Same thing for the next Button. Let's now create both Buttons :
 ```rust
 use std::cell::RefCell;
 use std::rc::Rc;
