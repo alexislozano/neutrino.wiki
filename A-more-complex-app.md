@@ -131,4 +131,122 @@ fn main() {
 
 # Add the previous and next buttons
 
+We have an image viewer able to show only one image. Let's add buttons to change the displayed image. Let us first add two new Listeners :
+```rust
+// image_viewer_mod/listeners.rs
+
+use std::cell::RefCell;
+use std::rc::Rc;
+
+use neutrino::utils::pixmap::Pixmap;
+use neutrino::widgets::image::{ImageListener, ImageState};
+use neutrino::widgets::button::{ButtonState, ButtonListener};
+
+use super::models::Images;
+
+pub struct MyImageListener {
+    images: Rc<RefCell<Images>>,
+}
+
+impl MyImageListener {
+    pub fn new(images: Rc<RefCell<Images>>) -> Self {
+        Self { images }
+    }
+}
+
+impl ImageListener for MyImageListener {
+    fn on_update(&self, state: &mut ImageState) {
+        let pixmap = Pixmap::from_path(self.images.borrow().selected_path());
+        state.set_data(pixmap.data());
+        state.set_extension(pixmap.extension());
+    }
+}
+
+pub struct MyPrevButtonListener {
+    images: Rc<RefCell<Images>>,
+}
+
+impl MyPrevButtonListener {
+    pub fn new(images: Rc<RefCell<Images>>) -> Self {
+        Self { images }
+    }
+}
+
+impl ButtonListener for MyPrevButtonListener {
+    fn on_update(&self, _state: &mut ButtonState) {}
+
+    fn on_change(&self, _state: &ButtonState) {
+        self.images.borrow_mut().previous();
+    }
+}
+
+pub struct MyNextButtonListener {
+    images: Rc<RefCell<Images>>,
+}
+
+impl MyNextButtonListener {
+    pub fn new(images: Rc<RefCell<Images>>) -> Self {
+        Self { images }
+    }
+}
+
+impl ButtonListener for MyNextButtonListener {
+    fn on_update(&self, _state: &mut ButtonState) {}
+
+    fn on_change(&self, _state: &ButtonState) {
+        self.images.borrow_mut().next();
+    }
+}
+```
+On the click on the previous Button, the image will change to the previous one. Same thing for the next Button. Let's now create the button :
+```rust
+use std::cell::RefCell;
+use std::rc::Rc;
+
+use neutrino::{App, Window};
+use neutrino::widgets::image::Image;
+use neutrino::widgets::button::Button;
+use neutrino::widgets::container::{Container, Direction};
+use neutrino::utils::icon::BreezeIcon;
+
+mod image_viewer_mod;
+use image_viewer_mod::models::Images;
+use image_viewer_mod::listeners::{MyImageListener, MyPrevButtonListener, MyNextButtonListener};
+
+fn main() {
+    let images = Rc::new(RefCell::new(Images::new()));
+
+    let image_listener = MyImageListener::new(Rc::clone(&images));
+
+    let mut image = Image::from_path("my_image", "");
+    image.set_keep_ratio_aspect();
+    image.set_listener(Box::new(image_listener));
+
+    let prev_listener = MyPrevButtonListener::new(Rc::clone(&images));
+
+    let mut button_prev = Button::new("button_prev");
+    button_prev.set_icon(Box::new(BreezeIcon::Left));
+    button_prev.set_listener(Box::new(prev_listener));
+
+    let next_listener = MyNextButtonListener::new(Rc::clone(&images));
+
+    let mut button_next = Button::new("button_next");
+    button_next.set_icon(Box::new(BreezeIcon::Right));
+    button_next.set_listener(Box::new(next_listener));
+
+    let mut root = Container::new("root");
+    root.set_direction(Direction::Horizontal);
+    root.add(Box::new(button_prev));
+    root.add(Box::new(image));
+    root.add(Box::new(button_next));
+
+    let mut window = Window::new();
+    window.set_title("Image viewer");
+    window.set_size(640, 480);
+    window.set_child(Box::new(root));
+
+    App::run(window);
+}
+```
+
 # Add the menu bar
