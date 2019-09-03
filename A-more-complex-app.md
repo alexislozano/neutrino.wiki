@@ -129,6 +129,10 @@ fn main() {
 }
 ```
 
+Here is the result :
+
+![](images/image_viewer/1.png)
+
 # Add the previous and next buttons
 
 We have an image viewer able to show only one image. Let's add buttons to change the displayed image. Let us first add two new Listeners :
@@ -248,5 +252,9 @@ fn main() {
     App::run(window);
 }
 ```
+
+Here is the result :
+
+![](images/image_viewer/2.png)
 
 # Add the menu bar
