@@ -26,3 +26,4 @@
 3. Add the previous and next buttons
 4. Add the menu bar
 5. Add keyboard shortcuts
+6. Conclusion
