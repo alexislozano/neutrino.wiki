@@ -265,6 +265,7 @@ Okay, we have a simple image viewer which let us browse in our images. What we w
 
 In order to do that let us first create our MenuBarListener :
 
+```rust
 // image_viewer_mod/listeners.rs
 
 use std::cell::RefCell;
