@@ -204,6 +204,8 @@ impl ButtonListener for MyNextButtonListener {
 ```
 On the click on the previous Button, the image will change to the previous one. Same thing for the next Button. Let's now create both Buttons :
 ```rust
+// main.rs
+
 use std::cell::RefCell;
 use std::rc::Rc;
 
@@ -258,3 +260,185 @@ Here is the result :
 ![](images/image_viewer/2.png)
 
 # Add the menu bar
+
+Okay, we have a simple image viewer which let us browse in our images. What we would like to add is a menubar with some items in it. We want to have an item with the title "File". In its dropdown, we would like to display to functions with the title "Previous" and "Next" and the shortcuts "Ctrl+Left" and "Ctrl+Right".
+
+In order to do that let us first create our MenuBarListener :
+
+// image_viewer_mod/listeners.rs
+
+use std::cell::RefCell;
+use std::rc::Rc;
+
+use neutrino::utils::pixmap::Pixmap;
+use neutrino::widgets::image::{ImageListener, ImageState};
+use neutrino::widgets::button::{ButtonState, ButtonListener};
+use neutrino::widgets::menubar::{MenuBarState, MenuBarListener};
+
+use super::models::Images;
+
+pub struct MyImageListener {
+    images: Rc<RefCell<Images>>,
+}
+
+impl MyImageListener {
+    pub fn new(images: Rc<RefCell<Images>>) -> Self {
+        Self { images }
+    }
+}
+
+impl ImageListener for MyImageListener {
+    fn on_update(&self, state: &mut ImageState) {
+        let pixmap = Pixmap::from_path(self.images.borrow().selected_path());
+        state.set_data(pixmap.data());
+        state.set_extension(pixmap.extension());
+    }
+}
+
+pub struct MyPrevButtonListener {
+    images: Rc<RefCell<Images>>,
+}
+
+impl MyPrevButtonListener {
+    pub fn new(images: Rc<RefCell<Images>>) -> Self {
+        Self { images }
+    }
+}
+
+impl ButtonListener for MyPrevButtonListener {
+    fn on_update(&self, _state: &mut ButtonState) {}
+
+    fn on_change(&self, _state: &ButtonState) {
+        self.images.borrow_mut().previous();
+    }
+}
+
+pub struct MyNextButtonListener {
+    images: Rc<RefCell<Images>>,
+}
+
+impl MyNextButtonListener {
+    pub fn new(images: Rc<RefCell<Images>>) -> Self {
+        Self { images }
+    }
+}
+
+impl ButtonListener for MyNextButtonListener {
+    fn on_update(&self, _state: &mut ButtonState) {}
+
+    fn on_change(&self, _state: &ButtonState) {
+        self.images.borrow_mut().next();
+    }
+}
+
+
+pub struct MyMenuBarListener {
+    images: Rc<RefCell<Images>>,
+}
+
+impl MyMenuBarListener {
+    pub fn new(images: Rc<RefCell<Images>>) -> Self {
+        Self {
+            images: images,
+        }
+    }
+}
+
+impl MenuBarListener for MyMenuBarListener {
+    fn on_change(&self, state: &MenuBarState) {
+        match state.selected_item() {
+            None => (),
+            Some(_selected_item) => {
+                match state.selected_function() {
+                    None => (),
+                    Some(selected_function) => {
+                        if selected_function == 0 {
+                            self.images.borrow_mut().previous();
+                        } else {
+                            self.images.borrow_mut().next();
+                        }
+                    }
+                }
+            }
+        } 
+    }
+}
+```
+
+And let's change our `main.rs`
+
+```rust
+// main.rs
+
+use std::cell::RefCell;
+use std::rc::Rc;
+
+use neutrino::{App, Window};
+use neutrino::widgets::image::Image;
+use neutrino::widgets::button::Button;
+use neutrino::widgets::container::{Container, Direction};
+use neutrino::utils::icon::BreezeIcon;
+use neutrino::widgets::menubar::{MenuBar, MenuItem, MenuFunction};
+
+mod image_viewer_mod;
+use image_viewer_mod::models::Images;
+use image_viewer_mod::listeners::{MyImageListener, MyPrevButtonListener, MyNextButtonListener, MyMenuBarListener};
+
+fn main() {
+    let images = Rc::new(RefCell::new(Images::new()));
+
+    let image_listener = MyImageListener::new(Rc::clone(&images));
+
+    let mut image = Image::from_path("my_image", "");
+    image.set_keep_ratio_aspect();
+    image.set_listener(Box::new(image_listener));
+
+    let prev_listener = MyPrevButtonListener::new(Rc::clone(&images));
+
+    let mut button_prev = Button::new("button_prev");
+    button_prev.set_icon(Box::new(BreezeIcon::Left));
+    button_prev.set_listener(Box::new(prev_listener));
+
+    let next_listener = MyNextButtonListener::new(Rc::clone(&images));
+
+    let mut button_next = Button::new("button_next");
+    button_next.set_icon(Box::new(BreezeIcon::Right));
+    button_next.set_listener(Box::new(next_listener));
+
+    let mut root = Container::new("root");
+    root.set_direction(Direction::Horizontal);
+    root.add(Box::new(button_prev));
+    root.add(Box::new(image));
+    root.add(Box::new(button_next));
+
+    let mut prev_function = MenuFunction::new("Previous");
+    prev_function.set_shortcut("Ctrl+Left");
+
+    let mut next_function = MenuFunction::new("Next");
+    next_function.set_shortcut("Ctrl+Right");
+
+    let mut menuitem = MenuItem::new("File");
+    menuitem.add(prev_function);
+    menuitem.add(next_function);
+
+    let menubar_listener = MyMenuBarListener::new(Rc::clone(&images));
+
+    let mut menubar = MenuBar::new();
+    menubar.add(menuitem);
+    menubar.set_listener(Box::new(menubar_listener));
+
+    let mut window = Window::new();
+    window.set_title("Image viewer");
+    window.set_size(640, 480);
+    window.set_child(Box::new(root));
+    window.set_menubar(menubar);
+
+    App::run(window);
+}
+```
+
+Here is the result :
+
+![](images/image_viewer/3.png)
+
+# Add keyboard shortcuts
