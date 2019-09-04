@@ -2,6 +2,11 @@
 
 In the previous part, we learned to create a very simple application. It is time now to create something a bit more complex. And what better than creating an image viewer app ? Our app will display a centered image. Previous and next buttons will be added at each side of the image. We will then add a menu bar to add some functions and keyboard shortcuts. Let's go !
 
+You can see the result of this tutorial by running the command :
+```bash
+neutrino run --example image_viewer
+```
+
 # Display an image
 
 First we want to display an image. For that, we will use [this folder of images](images/image_viewer/Images.zip). Unzip this folder and put it wherever you want on your disk. We will hardcode the paths in our application, you could use [nfd-rs](https://github.com/saurvs/nfd-rs) if you want the user to choose their image folder.
