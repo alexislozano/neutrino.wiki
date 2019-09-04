@@ -57,6 +57,13 @@ Adwaita - Gnome default theme
 
 ![](images/styling/4.png)
 
+You can run these examples by running the commands :
+```bash
+neutrino run --example demo_default
+neutrino run --example demo_breeze
+neutrino run --example demo_adwaita
+```
+
 # Icons
 
 As we saw with our image viewer, it is possible to import local images into an app. However, neutrino already contains some icons in the `icons.rs` enums. If you want to add more, it is simple : add your camel case named icons into the `src/www/icons/<IconTheme>` folder. The `build.rs` script will automatically create the icon theme enum for you to use.  
