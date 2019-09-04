@@ -31,7 +31,7 @@
 # [Styling](https://github.com/alexislozano/neutrino/wiki/Styling)
 
 1. Preamble
-2. Use-defined styles
+2. User-defined styles
 3. Neutrino-defined themes
 4. Icons
 5. Conclusion
