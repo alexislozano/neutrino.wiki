@@ -27,3 +27,11 @@
 4. Add the menu bar
 5. Add keyboard shortcuts
 6. Conclusion
+
+# [Styling](https://github.com/alexislozano/neutrino/wiki/Styling)
+
+1. Preamble
+2. Use-defined styles
+3. Neutrino-defined themes
+4. Icons
+5. Conclusion

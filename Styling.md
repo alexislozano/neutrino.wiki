@@ -37,6 +37,8 @@ fn main() {
 ```
 Here is the result :
 
+![](images/styling/1.png)
+
 # Neutrino-defined themes
 
 If you created a custom CSS stylesheet and you want to make it available to others, you can create a Theme. In neutrino, Themes stylesheets are SASS files contained in `src/www/<Theme>.scss`. You just have to put your theme file there and the `build.rs` script will provide it in the Theme enum. You will then be able to use it with the function `set_theme` of Window.
@@ -45,9 +47,15 @@ For now, three themes are provided :
 
 Default - easy to understand to make other themes
 
+![](images/styling/2.png)
+
 Breeze - KDE Plasma default theme
 
+![](images/styling/3.png)
+
 Adwaita - Gnome default theme
+
+![](images/styling/4.png)
 
 # Icons
 
