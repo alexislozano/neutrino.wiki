@@ -645,4 +645,4 @@ fn main() {
 
 # Conclusion
 
-You are now very proficient in using the MVC model with neutrino. Cheers ! You may head up to the next part if you want to learn about syling your application a bit more.
+You are now very proficient in using the MVC model with neutrino. Cheers ! You may head up to the next part if you want to learn about styling your application a bit more.
