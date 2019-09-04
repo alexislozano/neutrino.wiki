@@ -12,3 +12,11 @@ In order to use Neutrino, you will have to use cargo. Just add the following lin
 ```
 neutrino = "<last_version>"
 ```
+
+# Examples
+
+![](images/image_viewer/3.png)
+
+![](images/styling/3.png)
+
+![](images/styling/4.png)
