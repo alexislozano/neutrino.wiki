@@ -60,3 +60,7 @@ Adwaita - Gnome default theme
 # Icons
 
 As we saw with our image viewer, it is possible to import local images into an app. However, neutrino already contains some icons in the `icons.rs` enums. If you want to add more, it is simple : add your camel case named icons into the `src/www/icons/<IconTheme>` folder. The `build.rs` script will automatically create the icon theme enum for you to use.  
+
+# Conclusion
+
+You can now style how you want your application ! And don't forget, if you made a theme, you can make a Pull Request for it to be integrated directly into neutrino.
