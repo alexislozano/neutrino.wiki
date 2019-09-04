@@ -2,6 +2,11 @@
 
 In the previous part, we created a Window with an "Hello World !" text. It is very nice but we cannot do anything really. In order to add data and work with it in our application, let's use the MCV pattern contained into neutrino.
 
+You can see the result of this tutorial by running the command :
+```bash
+neutrino run --example add_data
+```
+
 # What is MVC ?
 
 MVC stands for Model-View-Controller. In this application pattern, a Model contains data which is updated by the Controller and displayed by the View. Here is a diagram taken from Wikipedia :
