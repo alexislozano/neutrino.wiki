@@ -39,6 +39,11 @@ Here is the result :
 
 ![](images/styling/1.png)
 
+You can run this example by running the command :
+```bash
+neutrino run --example add_data_styled
+```
+
 # Neutrino-defined themes
 
 If you created a custom CSS stylesheet and you want to make it available to others, you can create a Theme. In neutrino, Themes stylesheets are SASS files contained in `src/www/<Theme>.scss`. You just have to put your theme file there and the `build.rs` script will provide it in the Theme enum. You will then be able to use it with the function `set_theme` of Window.
