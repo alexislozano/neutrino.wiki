@@ -2,7 +2,6 @@
 
 1. Preamble
 2. Install
-3. Usage
 
 # [Hello World](https://github.com/alexislozano/neutrino/wiki/Hello-World)
 
