@@ -2,6 +2,11 @@
 
 Let's now create our first Hello World program ! In programming, the Hello World program is usually the first exercise you do in order to learn a new language or a new framework. As we are using a GUI framework, we are going to display a simple label with the text "Hello World !".
 
+You can see the result of this tutorial by running the command :
+```bash
+neutrino run --example hello_world
+```
+
 # Your first window
 
 In order to display a label in a window, we must first create a window. Let's do this. Create a new Rust binary project and add the neutrino crate in your Cargo.toml. Go to `main.rs` and write the following code :
