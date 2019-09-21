@@ -4,7 +4,7 @@ Neutrino is displaying its widgets using HTML and CSS. This means that the look 
 
 # User-defined styles
 
-If you look at the HTML code produced by neutrino, you will notice that you set a name for every widget you create. Internally, neutrino use these names as ids for the produced HTML tags. You can thus write CSS as a string and attach it to the Window with the `set_custom_css` function. Here is an example using the counter created in [this page](https://github.com/alexislozano/neutrino/wiki/Adding-data) :
+If you look at the HTML code produced by neutrino, you will notice that you set a name for every widget you create. Internally, neutrino use these names as ids for the produced HTML tags. You can thus write SCSS (or CSS) as a string and attach it to the Window with the `set_style` function. Here is an example using the counter created in [this page](https://github.com/alexislozano/neutrino/wiki/Adding-data) :
 
 ```rust
 // main.rs
@@ -20,7 +20,7 @@ fn main() {
     button.set_text("0");
     button.set_listener(Box::new(listener));
 
-    let css = r#"
+    let style = r#"
         #my_button {
             background: lime;
         }
@@ -30,7 +30,7 @@ fn main() {
     window.set_title("Add data");
     window.set_size(320, 240);
     window.set_child(Box::new(button));
-    window.set_custom_css(css);
+    window.set_style(style);
 
     App::run(window);
 }
@@ -39,16 +39,11 @@ Here is the result :
 
 ![](images/styling/1.png)
 
-You can run this example by running the command :
-```bash
-neutrino run --example add_data_styled
-```
-
 # Neutrino-defined themes
 
 If you created a custom CSS stylesheet and you want to make it available to others, you can create a Theme. In neutrino, Themes stylesheets are SASS files contained in `src/www/<Theme>.scss`. You just have to put your theme file there and the `build.rs` script will provide it in the Theme enum. You will then be able to use it with the function `set_theme` of Window.
 
-For now, three themes are provided :
+For now, five themes are provided :
 
 Default - easy to understand to make other themes
 
@@ -62,11 +57,23 @@ Adwaita - Gnome default theme
 
 ![](images/styling/4.png)
 
+
+OSX - Mac OSX theme
+
+![](images/styling/5.png)
+
+
+Fluent - Windows Fluent UI
+
+![](images/styling/6.png)
+
 You can run these examples by running the commands :
 ```bash
 neutrino run --example demo_default
 neutrino run --example demo_breeze
 neutrino run --example demo_adwaita
+neutrino run --example demo_osx
+neutrino run --example demo_fluent
 ```
 
 # Icons
