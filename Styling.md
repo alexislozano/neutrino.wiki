@@ -35,7 +35,7 @@ fn main() {
     App::run(window);
 }
 ```
-Here is the result :
+You can even change the whole style of your application. Here is what `login` example looks like :
 
 ![](images/styling/1.png)
 
