@@ -35,3 +35,9 @@
 3. Neutrino-defined themes
 4. Icons
 5. Conclusion
+
+# [More](https://github.com/alexislozano/neutrino/wiki/More)
+
+1. Preamble
+2. Time generated events
+3. Side Pane
