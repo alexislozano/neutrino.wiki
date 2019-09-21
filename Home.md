@@ -20,3 +20,7 @@ neutrino = "<last_version>"
 ![](images/styling/3.png)
 
 ![](images/styling/4.png)
+
+![](images/styling/5.png)
+
+![](images/styling/6.png)
