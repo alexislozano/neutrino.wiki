@@ -4,7 +4,7 @@ In the previous part, we created a Window with an "Hello World !" text. It is ve
 
 You can see the result of this tutorial by running the command :
 ```bash
-neutrino run --example add_data
+cargo run --example add_data
 ```
 
 # What is MVC ?
