@@ -4,7 +4,7 @@ Let's now create our first Hello World program ! In programming, the Hello World
 
 You can see the result of this tutorial by running the command :
 ```bash
-neutrino run --example hello_world
+cargo run --example hello_world
 ```
 
 # Your first window
