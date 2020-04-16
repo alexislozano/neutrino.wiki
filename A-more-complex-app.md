@@ -4,7 +4,7 @@ In the previous part, we learned to create a very simple application. It is time
 
 You can see the result of this tutorial by running the command :
 ```bash
-neutrino run --example image_viewer
+cargo run --example image_viewer
 ```
 
 # Display an image
