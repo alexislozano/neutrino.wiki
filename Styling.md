@@ -69,11 +69,11 @@ Fluent - Windows Fluent UI
 
 You can run these examples by running the commands :
 ```bash
-neutrino run --example demo_default
-neutrino run --example demo_breeze
-neutrino run --example demo_adwaita
-neutrino run --example demo_osx
-neutrino run --example demo_fluent
+neutrino run --example demo default
+neutrino run --example demo breeze
+neutrino run --example demo adwaita
+neutrino run --example demo osx
+neutrino run --example demo fluent
 ```
 
 # Icons
